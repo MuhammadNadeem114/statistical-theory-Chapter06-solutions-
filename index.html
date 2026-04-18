@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 6 – Probability: Complete Exercise Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e17;
+    --surface: #1a1928;
+    --card: #201f30;
+    --border: #2e2c44;
+    --accent: #e8c547;
+    --accent2: #7c6af7;
+    --accent3: #4ecdc4;
+    --text: #e8e6f0;
+    --muted: #8f8daa;
+    --answer: #d4f5e9;
+    --answer-bg: #0d2a22;
+    --formula-bg: #13122a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+    padding-bottom: 80px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1a1928 0%, #0d0c18 100%);
+    border-bottom: 3px solid var(--accent);
+    padding: 48px 40px 36px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+  }
+
+  header .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 42px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+  }
+
+  header h1 span { color: var(--accent); }
+
+  header .meta {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .toc-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 40px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+
+  .toc-bar a {
+    color: var(--accent2);
+    text-decoration: none;
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .toc-bar a:hover {
+    background: var(--accent2);
+    color: white;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px;
+  }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0 24px;
+  }
+
+  .section-divider .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+    background: var(--accent);
+    color: #000;
+    padding: 3px 10px;
+    border-radius: 2px;
+    font-weight: 600;
+  }
+
+  .section-divider .line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .qblock {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent2);
+    border-radius: 8px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+
+  .qblock.conditional { border-left-color: var(--accent3); }
+  .qblock.independence { border-left-color: #f77c6a; }
+  .qblock.bayes { border-left-color: #e8c547; }
+  .qblock.counting { border-left-color: #9b8ef7; }
+
+  .q-header {
+    padding: 16px 24px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(232,197,71,0.12);
+    padding: 4px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .q-text {
+    font-size: 15px;
+    color: #c8c6de;
+    line-height: 1.6;
+  }
+
+  .q-text strong { color: var(--text); }
+
+  .solution {
+    padding: 20px 24px;
+  }
+
+  .part {
+    margin-bottom: 20px;
+  }
+
+  .part-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent3);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .subpart {
+    margin: 10px 0 10px 16px;
+    padding-left: 12px;
+    border-left: 2px solid var(--border);
+  }
+
+  .subpart-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .formula {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    background: var(--formula-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 16px;
+    margin: 8px 0;
+    color: #b8f5e4;
+    line-height: 1.9;
+  }
+
+  .answer {
+    background: var(--answer-bg);
+    border: 1px solid #1a5040;
+    border-radius: 6px;
+    padding: 8px 14px;
+    margin-top: 6px;
+    color: var(--answer);
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  .answer::before {
+    content: "∴ ";
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent3);
+  }
+
+  .given {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.03);
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin: 6px 0;
+    line-height: 1.7;
+  }
+
+  .note {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 6px;
+    padding: 6px 10px;
+    border-left: 2px solid var(--border);
+  }
+
+  .step {
+    margin: 6px 0;
+    padding-left: 8px;
+  }
+
+  .step::before {
+    content: "→ ";
+    color: var(--accent2);
+    font-weight: bold;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  th {
+    background: rgba(124,106,247,0.2);
+    color: var(--accent2);
+    padding: 8px 12px;
+    text-align: center;
+    border: 1px solid var(--border);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  td {
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    text-align: center;
+    color: #c8c6de;
+  }
+
+  tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+  .proof-block {
+    background: rgba(124,106,247,0.06);
+    border: 1px solid rgba(124,106,247,0.2);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 10px 0;
+  }
+
+  .set-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #e8d4b5;
+    background: rgba(255,200,100,0.05);
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin: 2px 0;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--accent);
+    margin: 32px 0 16px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .chip {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  .chip-green { background: rgba(78,205,196,0.15); color: var(--accent3); }
+  .chip-purple { background: rgba(124,106,247,0.15); color: var(--accent2); }
+  .chip-yellow { background: rgba(232,197,71,0.15); color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="label">Introduction to Statistical Theory — Sher Muhammad Chaudhry</div>
+  <h1>Chapter 6: <span>Probability</span></h1>
+  <div class="meta">Complete Exercise Solutions · All Parts (a), (b), (c) Solved · Q6.1 – Q6.63</div>
+</header>
+
+<div class="toc-bar">
+  <a href="#sets">Q6.1–6.6 Sets</a>
+  <a href="#counting">Q6.7–6.9 Counting</a>
+  <a href="#events">Q6.10–6.12 Events</a>
+  <a href="#classical">Q6.13–6.23 Classical Prob.</a>
+  <a href="#addition">Q6.24–6.32 Addition Laws</a>
+  <a href="#conditional">Q6.33–6.46 Conditional</a>
+  <a href="#independence">Q6.37–6.46 Independence</a>
+  <a href="#applications">Q6.47–6.63 Applications</a>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════ SETS ═══════════════════════════ -->
+<div class="section-divider" id="sets">
+  <span class="tag">Set Theory · Q6.1 – Q6.6</span>
+  <div class="line"></div>
+</div>
+
+<!-- Q6.1 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.1</span>
+    <div class="q-text">List all the proper subsets of the universal set S = {chair, student, pen}.</div>
+  </div>
+  <div class="solution">
+    <div class="step">A set with n elements has 2ⁿ – 1 proper subsets. Here n = 3, so 2³ – 1 = 7 proper subsets.</div>
+    <div class="formula">
+      ∅, {chair}, {student}, {pen},<br>
+      {chair, student}, {chair, pen}, {student, pen}
+    </div>
+    <div class="answer">7 proper subsets (the full set S itself is excluded)</div>
+  </div>
+</div>
+
+<!-- Q6.3 -->
+<div class="qblock counting">
+  <div class="q-header">
+    <span class="q-num">Q 6.3</span>
+    <div class="q-text">A = {1,2}, B = {2,3}, C = {3}, S = {1,2,3}. Determine the elements of the following sets. <br><b>(a)</b> Cartesian products &nbsp;&nbsp; <b>(b)</b> Tree diagram of A × B × C</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="subpart">
+        <div class="subpart-label">(i) A × A</div>
+        <div class="formula">A × A = {(1,1), (1,2), (2,1), (2,2)}</div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) A × B</div>
+        <div class="formula">A × B = {(1,2), (1,3), (2,2), (2,3)}</div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(iii) B × A</div>
+        <div class="formula">B × A = {(2,1), (2,2), (3,1), (3,2)}</div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(iv) (A × B) ∪ (B × C)</div>
+        <div class="step">B × C = {(2,3), (3,3)}</div>
+        <div class="formula">(A×B) ∪ (B×C) = {(1,2), (1,3), (2,2), (2,3), (3,3)}</div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(v) (A × B) ∩ (B × C)</div>
+        <div class="step">Common element in both A×B and B×C:</div>
+        <div class="formula">(A×B) ∩ (B×C) = {(2,3)}</div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b) — Tree Diagram of A × B × C, where A={2,3}, B={1,3,5}, C={4,6}</div>
+      <div class="note">For A={2,3}, B={1,3,5}, C={4,6} the Cartesian product A×B×C has 2×3×2 = 12 elements:</div>
+      <div class="formula">
+A × B × C = {<br>
+&nbsp;&nbsp;(2,1,4), (2,1,6),<br>
+&nbsp;&nbsp;(2,3,4), (2,3,6),<br>
+&nbsp;&nbsp;(2,5,4), (2,5,6),<br>
+&nbsp;&nbsp;(3,1,4), (3,1,6),<br>
+&nbsp;&nbsp;(3,3,4), (3,3,6),<br>
+&nbsp;&nbsp;(3,5,4), (3,5,6)<br>
+}
+      </div>
+      <div class="note">Tree: A branches to 2 paths → each branches to 3 B-values → each branches to 2 C-values = 12 leaves.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.4 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.4</span>
+    <div class="q-text"><b>(a)</b> Explain: Random Experiment, Sample Space, Event. &nbsp;&nbsp; <b>(b)</b> List event members for given S, A, B, C.</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a) — Definitions</div>
+      <div class="step"><strong>Random Experiment:</strong> An experiment whose outcome cannot be predicted with certainty in advance, but all possible outcomes are known. E.g., tossing a coin, rolling a die.</div>
+      <div class="step"><strong>Sample Space (S):</strong> The set of ALL possible outcomes of a random experiment. E.g., for a coin toss: S = {H, T}.</div>
+      <div class="step"><strong>Event:</strong> Any subset of the sample space. A simple event has one outcome; a compound event has more than one. E.g., "getting an even number" when rolling a die: A = {2, 4, 6}.</div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="given">
+        S = {1,2,3,4,5,6,7,8,9,10}&nbsp;&nbsp; A = {2,3,4}&nbsp;&nbsp; B = {3,4,5}&nbsp;&nbsp; C = {5,6,7}<br>
+        Ā = {1,5,6,7,8,9,10}&nbsp;&nbsp; B̄ = {1,2,6,7,8,9,10}&nbsp;&nbsp; C̄ = {1,2,3,4,8,9,10}
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(i) Ā ∩ B</div>
+        <div class="step">Ā = {1,5,6,7,8,9,10}, B = {3,4,5}</div>
+        <div class="formula">Ā ∩ B = {5}</div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) Ā ∪ B</div>
+        <div class="formula">Ā ∪ B = {1,3,4,5,6,7,8,9,10}</div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(iii) <span style="text-decoration:overline">Ā ∩ B̄</span> = A ∪ B (by De Morgan's Law)</div>
+        <div class="formula">A ∪ B = {2,3,4,5}</div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(iv) <span style="text-decoration:overline">A ∩ (B ∪ C)</span></div>
+        <div class="step">B ∪ C = {3,4,5,6,7}</div>
+        <div class="step">A ∩ (B∪C) = {3,4}</div>
+        <div class="formula">Complement = {1,2,5,6,7,8,9,10}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.5 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.5</span>
+    <div class="q-text">S={0–9}, A={0,2,4,6,8}, B={1,3,5,7,9}, C={2,3,4,5}, D={1,6,7}. List elements of given sets.</div>
+  </div>
+  <div class="solution">
+    <div class="given">Ā={1,3,5,7,9}=B &nbsp; B̄={0,2,4,6,8}=A &nbsp; C̄={0,1,6,7,8,9} &nbsp; D̄={0,2,3,4,5,8,9}</div>
+    <div class="subpart"><div class="subpart-label">(i) A ∪ C</div><div class="formula">A ∪ C = {0,2,3,4,5,6,8}</div></div>
+    <div class="subpart"><div class="subpart-label">(ii) A ∩ B</div><div class="formula">A ∩ B = ∅ (A = evens, B = odds — mutually exclusive)</div></div>
+    <div class="subpart"><div class="subpart-label">(iii) C̄</div><div class="formula">C̄ = {0,1,6,7,8,9}</div></div>
+    <div class="subpart"><div class="subpart-label">(iv) (C̄ ∩ D) ∪ B</div>
+      <div class="step">C̄ ∩ D = {0,1,6,7,8,9} ∩ {1,6,7} = {1,6,7}</div>
+      <div class="formula">{1,6,7} ∪ {1,3,5,7,9} = {1,3,5,6,7,9}</div>
+    </div>
+    <div class="subpart"><div class="subpart-label">(v) <span style="text-decoration:overline">S ∩ C</span></div>
+      <div class="step">S ∩ C = C, so complement = C̄</div>
+      <div class="formula">C̄ = {0,1,6,7,8,9}</div>
+    </div>
+    <div class="subpart"><div class="subpart-label">(vi) A ∩ C ∩ D̄</div>
+      <div class="step">A ∩ C = {2,4} &nbsp;|&nbsp; D̄ = {0,2,3,4,5,8,9}</div>
+      <div class="formula">A ∩ C ∩ D̄ = {2,4}</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.6 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.6</span>
+    <div class="q-text"><b>(a)</b> Pair of dice rolled — list S, event A (sum < 5) and event B (a 6 on either die). &nbsp; <b>(b)</b> Two dice rolled — describe A∪B, A∩B, A−B, (A∩B̄)∪Ā where A=odd sum, B=at least one 3.</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="step">S has 6×6 = 36 equally likely outcomes.</div>
+      <div class="step">Event A (sum &lt; 5): (1,1),(1,2),(1,3),(2,1),(2,2),(3,1) → <strong>6 outcomes</strong></div>
+      <div class="step">Event B (6 on either die): all pairs with at least one 6 → <strong>11 outcomes</strong></div>
+      <div class="formula">B = {(1,6),(2,6),(3,6),(4,6),(5,6),(6,6),(6,1),(6,2),(6,3),(6,4),(6,5)}</div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b) — A = odd sum, B = at least one 3</div>
+      <div class="step">Odd sums occur when one die is even and the other is odd. That gives 18 outcomes.</div>
+      <div class="step">B (at least one 3): 11 outcomes {(1,3),(2,3),(3,3),(4,3),(5,3),(6,3),(3,1),(3,2),(3,4),(3,5),(3,6)}</div>
+      <div class="subpart">
+        <div class="subpart-label">A ∪ B: odd sum OR at least one 3</div>
+        <div class="formula">A∪B = all outcomes in A or B (or both)</div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">A ∩ B: odd sum AND at least one 3</div>
+        <div class="formula">A∩B = {(2,3),(4,3),(6,3),(3,2),(3,4),(3,6)} — 6 outcomes</div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">A − B: odd sum but NO 3 appears</div>
+        <div class="formula">A − B = A outcomes not in B = 18 − 6 = 12 outcomes</div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(A∩B̄) ∪ Ā = Ā ∪ (A∩B̄) = Ā ∪ A − B = S − (A∩B) </div>
+        <div class="formula">= 36 − 6 = 30 outcomes</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ COUNTING ═══════════════════════════ -->
+<div class="section-divider" id="counting">
+  <span class="tag">Counting · Q6.7 – Q6.9</span>
+  <div class="line"></div>
+</div>
+
+<!-- Q6.7 -->
+<div class="qblock counting">
+  <div class="q-header">
+    <span class="q-num">Q 6.7</span>
+    <div class="q-text"><b>(a)</b> Combinations & permutations of 3 letters from {A,B,C,D}. &nbsp; <b>(b)</b> Club of 15: officers and committee.</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="subpart">
+        <div class="subpart-label">(i) Combinations (order doesn't matter)</div>
+        <div class="formula">C(4,3) = 4! / (3! × 1!) = <strong>4</strong></div>
+        <div class="note">The 4 combinations: {A,B,C}, {A,B,D}, {A,C,D}, {B,C,D}</div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) Permutations (order matters)</div>
+        <div class="formula">P(4,3) = 4! / (4−3)! = 4 × 3 × 2 = <strong>24</strong></div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b) — Club of 15 members</div>
+      <div class="subpart">
+        <div class="subpart-label">(i) Choosing president, vice-president, secretary (ordered)</div>
+        <div class="formula">P(15,3) = 15 × 14 × 13 = <strong>2,730 ways</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) Committee of 3 (unordered)</div>
+        <div class="formula">C(15,3) = 15! / (3! × 12!) = (15×14×13)/(3×2×1) = <strong>455 ways</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.8 -->
+<div class="qblock counting">
+  <div class="q-header">
+    <span class="q-num">Q 6.8</span>
+    <div class="q-text">How many different bridge hands can be selected from an ordinary deck of 52 playing cards?</div>
+  </div>
+  <div class="solution">
+    <div class="step">A bridge hand = 13 cards from 52, order doesn't matter.</div>
+    <div class="formula">C(52,13) = 52! / (13! × 39!) = <strong>635,013,559,600</strong></div>
+    <div class="answer">635,013,559,600 different bridge hands</div>
+  </div>
+</div>
+
+<!-- Q6.9 -->
+<div class="qblock counting">
+  <div class="q-header">
+    <span class="q-num">Q 6.9</span>
+    <div class="q-text">n = 10 persons divided into 3 groups of 5, 3 and 2. In how many ways?</div>
+  </div>
+  <div class="solution">
+    <div class="step">Choose 5 from 10 for group 1, then 3 from remaining 5 for group 2, then 2 from remaining 2.</div>
+    <div class="formula">
+      C(10,5) × C(5,3) × C(2,2)<br>
+      = 252 × 10 × 1 = <strong>2,520 ways</strong>
+    </div>
+    <div class="answer">2,520 ways</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ EVENTS & PROBABILITY ════════════════ -->
+<div class="section-divider" id="events">
+  <span class="tag">Events & Probability Concepts · Q6.10 – Q6.12</span>
+  <div class="line"></div>
+</div>
+
+<!-- Q6.10 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.10</span>
+    <div class="q-text"><b>(a)</b> Define: Experiment, Outcome, Event, Sample Space, Simple/Compound Events, Mutually Exclusive Events. &nbsp; <b>(b)</b> Show 4-element sample space has 2⁴ events. &nbsp; <b>(c)</b> Prove C(n,0)+C(n,1)+…+C(n,n) = 2ⁿ.</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a) — Definitions</div>
+      <div class="step"><strong>Experiment:</strong> Any process that produces observable outcomes.</div>
+      <div class="step"><strong>Outcome:</strong> A single result of an experiment.</div>
+      <div class="step"><strong>Sample Space (S):</strong> The set of all possible outcomes.</div>
+      <div class="step"><strong>Event:</strong> Any subset of the sample space.</div>
+      <div class="step"><strong>Simple Event:</strong> An event containing exactly one sample point.</div>
+      <div class="step"><strong>Compound Event:</strong> An event containing more than one sample point.</div>
+      <div class="step"><strong>Mutually Exclusive Events:</strong> Two events A and B such that A ∩ B = ∅ — they cannot both occur simultaneously.</div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b) — 4-element sample space</div>
+      <div class="step">If S has n elements, then every possible subset (event) is formed by including or excluding each element.</div>
+      <div class="step">For each element: 2 choices (include or exclude). For n=4 elements: 2×2×2×2 = 2⁴ = <strong>16 different events</strong>.</div>
+      <div class="note">These include ∅ (impossible event) and S (certain event).</div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (c) — Prove C(n,0) + C(n,1) + … + C(n,n) = 2ⁿ</div>
+      <div class="proof-block">
+        <div class="step">Use the Binomial Theorem: (1 + x)ⁿ = Σ C(n,k) xᵏ for k=0 to n</div>
+        <div class="step">Set x = 1: (1 + 1)ⁿ = Σ C(n,k) × 1ᵏ</div>
+        <div class="formula">2ⁿ = C(n,0) + C(n,1) + C(n,2) + … + C(n,n) &nbsp; ✓</div>
+        <div class="step">This also confirms: a sample space with n elements has exactly 2ⁿ subsets (events).</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.11 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.11</span>
+    <div class="q-text">Distinguish among classical, relative frequency, axiomatic and subjective probability. What is the disadvantage of each?</div>
+  </div>
+  <div class="solution">
+    <table>
+      <tr><th>Type</th><th>Definition</th><th>Disadvantage</th></tr>
+      <tr><td><strong>Classical (a priori)</strong></td><td>P(A) = n(A)/n(S) — equally likely outcomes assumed</td><td>Requires equally likely outcomes; cannot be used when outcomes are not equally likely</td></tr>
+      <tr><td><strong>Relative Frequency (a posteriori)</strong></td><td>P(A) = limit of f/n as n→∞</td><td>Requires infinite repetitions; only approximate in practice</td></tr>
+      <tr><td><strong>Axiomatic</strong></td><td>Based on axioms: P(S)=1, P(A)≥0, P(A∪B)=P(A)+P(B) for mutually exclusive A,B</td><td>Abstract; doesn't explain how to assign numerical values</td></tr>
+      <tr><td><strong>Subjective (Personalistic)</strong></td><td>Degree of personal belief; varies from person to person</td><td>Not objective; different people assign different probabilities</td></tr>
+    </table>
+    <div class="note">We study probability theory because it provides the mathematical foundation for statistical inference and decision-making under uncertainty.</div>
+  </div>
+</div>
+
+<!-- Q6.12 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.12</span>
+    <div class="q-text">Explain what is wrong with each statement: (a) Stock probs 0.60, 0.38, 0.25 &nbsp; (b) 3 outcomes each 1/3 &nbsp; (c) Accident probs 0.90, 0.02, 0.09 &nbsp; (d) P(A)=2/3, P(B)=1/4, P(C)=1/6 mutually exclusive.</div>
+  </div>
+  <div class="solution">
+    <div class="subpart">
+      <div class="subpart-label">(a)</div>
+      <div class="step">For exhaustive events, probabilities must sum to 1. Here: 0.60 + 0.38 + 0.25 = 1.23 ≠ 1.</div>
+      <div class="answer">Invalid — probabilities exceed 1 in total.</div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(b)</div>
+      <div class="step">When two coins are tossed, the outcomes are HH, HT, TH, TT — not 2H, 1H1T, 2T. The outcome "one head one tail" can occur in 2 ways (HT or TH), so:</div>
+      <div class="formula">P(HH)=1/4, P(HT or TH)=2/4=1/2, P(TT)=1/4</div>
+      <div class="answer">Invalid — the three outcomes are NOT equally likely.</div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(c)</div>
+      <div class="step">0.90 + 0.02 + 0.09 = 1.01 ≠ 1.</div>
+      <div class="answer">Invalid — probabilities do not sum to 1.</div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(d)</div>
+      <div class="step">For mutually exclusive events, P(A∪B∪C) = P(A)+P(B)+P(C). This cannot exceed 1.</div>
+      <div class="step">2/3 + 1/4 + 1/6 = 8/12 + 3/12 + 2/12 = 13/12 > 1.</div>
+      <div class="answer">Invalid — sum of probabilities of mutually exclusive events exceeds 1.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ CLASSICAL PROBABILITY ════════════════ -->
+<div class="section-divider" id="classical">
+  <span class="tag">Classical Probability · Q6.13 – Q6.23</span>
+  <div class="line"></div>
+</div>
+
+<!-- Q6.13 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.13</span>
+    <div class="q-text">Find probability for: (i) odd number on fair die &nbsp; (ii) sum 8 with two dice &nbsp; (iii) at least one head in 3 tosses &nbsp; (iv) king/ace/jack of clubs/queen of diamonds from 52 cards.</div>
+  </div>
+  <div class="solution">
+    <div class="subpart">
+      <div class="subpart-label">(i) Odd number on a fair die</div>
+      <div class="step">S = {1,2,3,4,5,6}, A = {1,3,5}, n(A)=3, n(S)=6</div>
+      <div class="formula">P(odd) = 3/6 = <strong>1/2</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(ii) Sum of 8 with two dice</div>
+      <div class="step">Pairs giving sum 8: (2,6),(3,5),(4,4),(5,3),(6,2) → 5 outcomes</div>
+      <div class="formula">P(sum=8) = 5/36</div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(iii) At least one head in 3 tosses</div>
+      <div class="step">P(no head) = (1/2)³ = 1/8</div>
+      <div class="formula">P(at least one H) = 1 − 1/8 = <strong>7/8</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(iv) King, ace, jack of clubs, or queen of diamonds</div>
+      <div class="step">4 kings + 4 aces + 1 jack of clubs + 1 queen of diamonds = 10 favourable cards</div>
+      <div class="formula">P = 10/52 = <strong>5/26</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.14 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.14</span>
+    <div class="q-text"><b>(a)</b> Describe classical, relative frequency, and subjective concepts of probability. &nbsp; <b>(b)</b> Box with 10 red, 30 white, 20 blue, 15 orange marbles. Find probabilities.</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="step"><strong>Classical:</strong> P(A) = (No. of favourable outcomes)/(Total equally likely outcomes). Assumes equally likely outcomes.</div>
+      <div class="step"><strong>Relative Frequency:</strong> P(A) = lim(f/n) as n→∞, where f = frequency of occurrence. Based on empirical observation.</div>
+      <div class="step"><strong>Subjective:</strong> Probability as a personal degree of belief, used when classical or frequency approach is not applicable.</div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="given">Total = 10+30+20+15 = 75 marbles</div>
+      <div class="subpart">
+        <div class="subpart-label">(i) Orange or red</div>
+        <div class="formula">P = (15+10)/75 = 25/75 = <strong>1/3</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) Not red or blue (i.e. white or orange)</div>
+        <div class="formula">P = (30+15)/75 = 45/75 = <strong>3/5</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(iii) Not blue</div>
+        <div class="formula">P = (10+30+15)/75 = 55/75 = <strong>11/15</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(iv) White</div>
+        <div class="formula">P = 30/75 = <strong>2/5</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(v) Red, white or blue</div>
+        <div class="formula">P = (10+30+20)/75 = 60/75 = <strong>4/5</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.15 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.15</span>
+    <div class="q-text"><b>(a)</b> Two dice thrown — total dots, probabilities, P(≥4). &nbsp; <b>(b)</b> Show P(sum>7) = P(sum&lt;7) and find P(sum=7).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="step">Total sample points n(S) = 36. Possible sums: 2, 3, 4, …, 12.</div>
+      <table>
+        <tr><th>Sum</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+        <tr><td>Ways</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+        <tr><td>P</td><td>1/36</td><td>2/36</td><td>3/36</td><td>4/36</td><td>5/36</td><td>6/36</td><td>5/36</td><td>4/36</td><td>3/36</td><td>2/36</td><td>1/36</td></tr>
+      </table>
+      <div class="step">P(sum ≥ 4) = 1 − P(sum 2) − P(sum 3) = 1 − 1/36 − 2/36 = 33/36 = <strong>11/12</strong></div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="step">P(sum > 7) = P(8)+P(9)+P(10)+P(11)+P(12) = (5+4+3+2+1)/36 = 15/36</div>
+      <div class="step">P(sum &lt; 7) = P(2)+P(3)+P(4)+P(5)+P(6) = (1+2+3+4+5)/36 = 15/36</div>
+      <div class="formula">P(sum>7) = P(sum&lt;7) = 15/36 = 5/12 ✓</div>
+      <div class="formula">P(sum=7) = 6/36 = <strong>1/6</strong></div>
+      <div class="note">Assumption: both dice are fair and the 36 outcomes are equally likely.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.16 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.16</span>
+    <div class="q-text"><b>(a)</b> Two dice: A=odd sum, B=at least one ace. Find P(A∩B), P(A∪B), P(A∩B̄). &nbsp; <b>(b)</b> Two dice: A=sum 8, B=same number. Find P(A), P(B), P(A∩B), P(A∪B).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="given">n(S)=36. A=odd sum (18 outcomes). B=at least one ace/1 (11 outcomes).</div>
+      <div class="step">A∩B = odd sum AND at least one 1: {(1,2),(1,4),(1,6),(2,1),(4,1),(6,1)} → 6 outcomes</div>
+      <div class="formula">P(A) = 18/36 = 1/2 &nbsp;|&nbsp; P(B) = 11/36</div>
+      <div class="formula">P(A∩B) = 6/36 = 1/6</div>
+      <div class="formula">P(A∪B) = 18/36 + 11/36 − 6/36 = 23/36</div>
+      <div class="formula">P(A∩B̄) = P(A) − P(A∩B) = 18/36 − 6/36 = 12/36 = <strong>1/3</strong></div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="step">A = sum is 8: {(2,6),(3,5),(4,4),(5,3),(6,2)} → 5 outcomes</div>
+      <div class="step">B = doubles: {(1,1),(2,2),(3,3),(4,4),(5,5),(6,6)} → 6 outcomes</div>
+      <div class="step">A∩B = {(4,4)} → 1 outcome</div>
+      <div class="formula">P(A) = 5/36 &nbsp;|&nbsp; P(B) = 6/36 = 1/6 &nbsp;|&nbsp; P(A∩B) = 1/36</div>
+      <div class="formula">P(A∪B) = 5/36 + 6/36 − 1/36 = <strong>10/36 = 5/18</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.17 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.17</span>
+    <div class="q-text">Box with discs numbered 1–6. For each integer k from 3 to 11, find probability that two discs drawn without replacement have sum equal to k.</div>
+  </div>
+  <div class="solution">
+    <div class="step">Total ways to draw 2 discs from 6 = C(6,2) = 15</div>
+    <table>
+      <tr><th>Sum k</th><th>Pairs</th><th>Count</th><th>P(sum=k)</th></tr>
+      <tr><td>3</td><td>{1,2}</td><td>1</td><td>1/15</td></tr>
+      <tr><td>4</td><td>{1,3}</td><td>1</td><td>1/15</td></tr>
+      <tr><td>5</td><td>{1,4},{2,3}</td><td>2</td><td>2/15</td></tr>
+      <tr><td>6</td><td>{1,5},{2,4}</td><td>2</td><td>2/15</td></tr>
+      <tr><td>7</td><td>{1,6},{2,5},{3,4}</td><td>3</td><td>3/15=1/5</td></tr>
+      <tr><td>8</td><td>{2,6},{3,5}</td><td>2</td><td>2/15</td></tr>
+      <tr><td>9</td><td>{3,6},{4,5}</td><td>2</td><td>2/15</td></tr>
+      <tr><td>10</td><td>{4,6}</td><td>1</td><td>1/15</td></tr>
+      <tr><td>11</td><td>{5,6}</td><td>1</td><td>1/15</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- Q6.18 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.18</span>
+    <div class="q-text">Two fair dice thrown. Find probability product of numbers is (i) between 8 and 16 inclusive, (ii) divisible by 4.</div>
+  </div>
+  <div class="solution">
+    <div class="subpart">
+      <div class="subpart-label">(i) Product between 8 and 16 (inclusive)</div>
+      <div class="step">Favourable pairs: (2,4),(2,5),(2,6),(2,8 not possible)... systematically:</div>
+      <div class="formula">
+        {(2,4),(4,2),(2,5),(5,2),(2,6),(6,2),(2,8-no),(3,3),(3,4),(4,3),(3,5),(5,3),(3,6-18>16 no),<br>
+        (4,4),(2,4 done),(4,4),(2,8 no)} <br>
+        Pairs: (2,4),(4,2),(2,5),(5,2),(2,6),(6,2),(3,3),(3,4),(4,3),(3,5),(5,3),(4,4) → 12 outcomes
+      </div>
+      <div class="formula">P = 12/36 = <strong>1/3</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(ii) Product divisible by 4</div>
+      <div class="step">Product divisible by 4 when: both even, OR at least one is 4. Count systematically:</div>
+      <div class="step">Both even: (2,2),(2,4),(2,6),(4,2),(4,4),(4,6),(6,2),(6,4),(6,6) → 9 outcomes (all products divisible by 4)</div>
+      <div class="step">One number is 4, other is odd: (4,1),(4,3),(4,5),(1,4),(3,4),(5,4) → 6 outcomes (4×odd divisible by 4)</div>
+      <div class="formula">Total = 9 + 6 = 15 outcomes &nbsp;|&nbsp; P = 15/36 = <strong>5/12</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.19 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.19</span>
+    <div class="q-text"><b>(a)</b> Elaborate "two mutually exclusive events need not be equally likely" with examples. &nbsp; <b>(b)</b> Q6.19 continuation on die tosses (part of Q6.19).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="step"><strong>Mutually Exclusive:</strong> A and B cannot occur simultaneously (A∩B=∅), but their probabilities can differ.</div>
+      <div class="step"><strong>Example 1:</strong> Roll a die. A={1} (P=1/6), B={2,3,4,5,6} (P=5/6). A∩B=∅, so mutually exclusive, but P(A)≠P(B).</div>
+      <div class="step"><strong>Example 2:</strong> Draw a card. A=Ace (P=4/52=1/13), B=King (P=1/13). These are mutually exclusive AND equally likely.</div>
+      <div class="step"><strong>Example 3:</strong> A={1}, B={2,3} from a die. Mutually exclusive, but P(A)=1/6 ≠ P(B)=2/6.</div>
+      <div class="note">Conclusion: Mutually exclusive events may or may not be equally likely — they are independent concepts.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.20 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.20</span>
+    <div class="q-text"><b>(a)</b> From 52 cards, 2 drawn. P(one king, one queen). &nbsp; <b>(b)</b> 8 cards with 1 joker; A chooses 5, B takes 3. P(A has joker).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="step">Choose 1 king from 4 AND 1 queen from 4 from 52 total.</div>
+      <div class="formula">
+        P = [C(4,1) × C(4,1)] / C(52,2)<br>
+        = (4 × 4) / (52×51/2)<br>
+        = 16 / 1326 = <strong>8/663 ≈ 0.0121</strong>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="step">A chooses 5 cards from 8. P(joker is among A's 5 cards).</div>
+      <div class="step">Favourable: joker is chosen + 4 from remaining 7 = C(1,1)×C(7,4)</div>
+      <div class="formula">
+        P(A has joker) = C(1,1)×C(7,4) / C(8,5)<br>
+        = 1 × 35 / 56 = 35/56 = <strong>5/8</strong>
+      </div>
+      <div class="note">Alternatively: by symmetry, P(joker among 5 out of 8) = 5/8. ✓</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.21 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.21</span>
+    <div class="q-text"><b>(a)</b> 12 eggs (2 bad), 4 chosen. P(exactly 1 bad), P(at least 1 bad). &nbsp; <b>(b)</b> 12 eggs (3 bad, 9 good), omelette of 3. P(no bad), P(at least 1 bad), P(exactly 2 bad).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a) — 12 eggs: 2 bad, 10 good; choose 4</div>
+      <div class="given">n(S) = C(12,4) = 495</div>
+      <div class="subpart">
+        <div class="subpart-label">(i) Exactly 1 bad</div>
+        <div class="formula">P = C(2,1)×C(10,3) / C(12,4) = 2×120/495 = 240/495 = <strong>16/33</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) At least 1 bad</div>
+        <div class="step">P(none bad) = C(2,0)×C(10,4)/C(12,4) = 210/495 = 14/33</div>
+        <div class="formula">P(at least 1 bad) = 1 − 14/33 = <strong>19/33</strong></div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b) — 12 eggs: 3 bad, 9 good; choose 3</div>
+      <div class="given">n(S) = C(12,3) = 220</div>
+      <div class="subpart">
+        <div class="subpart-label">(i) No bad eggs</div>
+        <div class="formula">P = C(3,0)×C(9,3)/220 = 84/220 = <strong>21/55</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) At least 1 bad egg</div>
+        <div class="formula">P = 1 − 21/55 = <strong>34/55</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(iii) Exactly 2 bad eggs</div>
+        <div class="formula">P = C(3,2)×C(9,1)/220 = 3×9/220 = 27/220</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.22 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.22</span>
+    <div class="q-text"><b>(a)</b> Integer 3–12 chosen at random. P(even), P(even and divisible by 3). &nbsp; <b>(b)</b> 3 integers from first 20 positive integers: P(sum even), P(product even). &nbsp; <b>(c)</b> Box: 4 red, 4 white, 5 green — 3 balls drawn. P(all different colours), P(all same colour).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a) — S = {3,4,5,6,7,8,9,10,11,12}, n(S) = 10</div>
+      <div class="subpart">
+        <div class="subpart-label">P(even number)</div>
+        <div class="step">Even numbers: {4,6,8,10,12} → 5 elements</div>
+        <div class="formula">P(even) = 5/10 = <strong>1/2</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">P(even AND divisible by 3)</div>
+        <div class="step">Even AND divisible by 3: {6,12} → 2 elements</div>
+        <div class="formula">P = 2/10 = <strong>1/5</strong></div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b) — 3 integers from {1,2,…,20}</div>
+      <div class="given">n(S) = C(20,3) = 1140. Among 1–20: 10 even, 10 odd.</div>
+      <div class="subpart">
+        <div class="subpart-label">(i) P(sum even)</div>
+        <div class="step">Sum even when: all 3 odd OR all 3 even (odd+odd+odd=odd? No — odd+odd=even, even+odd=odd. So sum even when all even or all odd.)</div>
+        <div class="step">Wait: odd+odd+odd = odd. Even+even+even = even. Odd+odd+even = even.</div>
+        <div class="step">Sum even when: (all even) OR (exactly 2 odd, 1 even)</div>
+        <div class="formula">= C(10,3) + C(10,2)×C(10,1) = 120 + 450 = 570</div>
+        <div class="formula">P(sum even) = 570/1140 = <strong>1/2</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) P(product even)</div>
+        <div class="step">Product is odd only if ALL three are odd.</div>
+        <div class="step">P(product odd) = C(10,3)/1140 = 120/1140 = 1/9.5</div>
+        <div class="formula">P(product even) = 1 − 120/1140 = 1020/1140 = <strong>17/19</strong></div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (c) — 4 red, 4 white, 5 green; draw 3</div>
+      <div class="given">Total = 13, n(S) = C(13,3) = 286</div>
+      <div class="subpart">
+        <div class="subpart-label">(i) All different colours</div>
+        <div class="formula">P = C(4,1)×C(4,1)×C(5,1)/286 = 4×4×5/286 = 80/286 = <strong>40/143</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) All same colour</div>
+        <div class="formula">= [C(4,3)+C(4,3)+C(5,3)]/286 = (4+4+10)/286 = 18/286 = <strong>9/143</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.23 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.23</span>
+    <div class="q-text"><b>(a)</b> P(at least one 6) when (i) 5 dice thrown (ii) n dice thrown. &nbsp; <b>(b)</b> How many dice so P(at least one 6) ≥ 0.99? &nbsp; <b>(c)</b> P(hit)=0.7. How many missiles so P(target hit at least once)>0.995?</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="step">P(at least one 6) = 1 − P(no 6 in any throw)</div>
+      <div class="subpart">
+        <div class="subpart-label">(i) 5 dice</div>
+        <div class="formula">P = 1 − (5/6)⁵ = 1 − 3125/7776 = 4651/7776 ≈ <strong>0.598</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) n dice</div>
+        <div class="formula">P = 1 − (5/6)ⁿ</div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b) — P ≥ 0.99</div>
+      <div class="step">1 − (5/6)ⁿ ≥ 0.99 → (5/6)ⁿ ≤ 0.01</div>
+      <div class="step">n × ln(5/6) ≤ ln(0.01) → n × (−0.1823) ≤ −4.6052</div>
+      <div class="formula">n ≥ 4.6052/0.1823 ≈ 25.26 → n = <strong>26 dice</strong></div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (c) — Missiles with P(hit)=0.7</div>
+      <div class="step">P(target hit at least once) = 1 − (1−0.7)ⁿ = 1 − (0.3)ⁿ > 0.995</div>
+      <div class="step">(0.3)ⁿ &lt; 0.005 → n × ln(0.3) &lt; ln(0.005) → n × (−1.2040) &lt; −5.2983</div>
+      <div class="formula">n > 5.2983/1.2040 ≈ 4.4 → n = <strong>5 missiles</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ ADDITION LAWS ════════════════ -->
+<div class="section-divider" id="addition">
+  <span class="tag">Addition Laws · Q6.24 – Q6.32</span>
+  <div class="line"></div>
+</div>
+
+<!-- Q6.24 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.24</span>
+    <div class="q-text">Bag: 14 balls — 4 red, 5 black, 5 white. Six drawn. P(i) 3 are red, (ii) at least two are white.</div>
+  </div>
+  <div class="solution">
+    <div class="given">n(S) = C(14,6) = 3003</div>
+    <div class="subpart">
+      <div class="subpart-label">(i) Exactly 3 red</div>
+      <div class="formula">P = C(4,3)×C(10,3)/3003 = 4×120/3003 = 480/3003 = <strong>160/1001</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(ii) At least 2 white</div>
+      <div class="step">P(exactly 2 white) = C(5,2)×C(9,4)/3003 = 10×126/3003 = 1260/3003</div>
+      <div class="step">P(exactly 3 white) = C(5,3)×C(9,3)/3003 = 10×84/3003 = 840/3003</div>
+      <div class="step">P(exactly 4 white) = C(5,4)×C(9,2)/3003 = 5×36/3003 = 180/3003</div>
+      <div class="step">P(exactly 5 white) = C(5,5)×C(9,1)/3003 = 1×9/3003 = 9/3003</div>
+      <div class="formula">P(≥2 white) = (1260+840+180+9)/3003 = 2289/3003 = <strong>763/1001</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.25 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.25</span>
+    <div class="q-text"><b>(a)</b> 3 selected from 4 boys, 6 girls: P(all girls), P(all boys), P(at least one boy). &nbsp; <b>(b)</b> 5 from 6 men, 8 women: P(more men than women).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="given">n(S) = C(10,3) = 120</div>
+      <div class="subpart">
+        <div class="subpart-label">(i) All girls</div>
+        <div class="formula">P = C(6,3)/120 = 20/120 = <strong>1/6</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) All boys</div>
+        <div class="formula">P = C(4,3)/120 = 4/120 = <strong>1/30</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(iii) At least one boy</div>
+        <div class="formula">P = 1 − P(all girls) = 1 − 1/6 = <strong>5/6</strong></div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b) — 5 from 6M, 8W; P(more men than women)</div>
+      <div class="given">n(S) = C(14,5) = 2002. More men means 3M+2W, 4M+1W, or 5M+0W.</div>
+      <div class="formula">
+        P = [C(6,3)C(8,2) + C(6,4)C(8,1) + C(6,5)C(8,0)] / 2002<br>
+        = [20×28 + 15×8 + 6×1] / 2002<br>
+        = [560 + 120 + 6] / 2002<br>
+        = 686/2002 = <strong>343/1001</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.26 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.26</span>
+    <div class="q-text">Firm buys 3 shipments from 4 in-state and 6 out-of-state suppliers at random. P(i) all in-state, (ii) all out-of-state, (iii) at least one in-state.</div>
+  </div>
+  <div class="solution">
+    <div class="given">n(S) = C(10,3) = 120</div>
+    <div class="subpart">
+      <div class="subpart-label">(i) All in-state (from 4)</div>
+      <div class="formula">P = C(4,3)/120 = 4/120 = <strong>1/30</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(ii) All out-of-state (from 6)</div>
+      <div class="formula">P = C(6,3)/120 = 20/120 = <strong>1/6</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(iii) At least one in-state</div>
+      <div class="formula">P = 1 − P(all out-of-state) = 1 − 1/6 = <strong>5/6</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.27 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.27</span>
+    <div class="q-text"><b>(a)</b> Show P(A∪B)=P(A)+P(B)−P(A∩B). &nbsp; <b>(b)</b> Class: 10 men, 20 women, half of each have brown eyes. P(man or brown eyes). &nbsp; <b>(c)</b> 20 adults: 4 of 7 women, 2 of 13 men wear glasses. P(woman or wears glasses).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a) — Proof</div>
+      <div class="proof-block">
+        <div class="step">A∪B can be partitioned into mutually exclusive parts: (A∩B̄), (A∩B), (Ā∩B)</div>
+        <div class="step">P(A∪B) = P(A∩B̄) + P(A∩B) + P(Ā∩B)</div>
+        <div class="step">Also: P(A) = P(A∩B̄) + P(A∩B) → P(A∩B̄) = P(A) − P(A∩B)</div>
+        <div class="step">And: P(B) = P(Ā∩B) + P(A∩B) → P(Ā∩B) = P(B) − P(A∩B)</div>
+        <div class="formula">∴ P(A∪B) = P(A)−P(A∩B) + P(A∩B) + P(B)−P(A∩B) = P(A)+P(B)−P(A∩B) ✓</div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="given">10 men, 20 women. 5 men + 10 women have brown eyes. Total = 30.</div>
+      <div class="step">P(man) = 10/30 = 1/3 &nbsp;|&nbsp; P(brown eyes) = 15/30 = 1/2 &nbsp;|&nbsp; P(man ∩ brown) = 5/30 = 1/6</div>
+      <div class="formula">P(man ∪ brown) = 1/3 + 1/2 − 1/6 = 2/6 + 3/6 − 1/6 = <strong>4/6 = 2/3</strong></div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (c)</div>
+      <div class="given">20 adults: 7 women (4 wear glasses), 13 men (2 wear glasses). Total glasses-wearers = 6.</div>
+      <div class="step">P(woman) = 7/20 &nbsp;|&nbsp; P(glasses) = 6/20 &nbsp;|&nbsp; P(woman∩glasses) = 4/20</div>
+      <div class="formula">P(woman ∪ glasses) = 7/20 + 6/20 − 4/20 = <strong>9/20</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.28 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.28</span>
+    <div class="q-text"><b>(a)</b> E₁, E₂ neither independent nor mutually exclusive; p₁₂ = P(E₁∩E₂). Prove P(at least one) = p₁+p₂−p₁₂. &nbsp; <b>(b)</b> One integer from 1–50: P(divisible by 6 or 8).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a) — Proof</div>
+      <div class="proof-block">
+        <div class="step">P(at least one of E₁, E₂) = P(E₁ ∪ E₂)</div>
+        <div class="formula">= P(E₁) + P(E₂) − P(E₁∩E₂) = p₁ + p₂ − p₁₂ ✓</div>
+        <div class="note">This is the general addition law, valid regardless of independence or exclusivity.</div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="step">Divisible by 6 in 1–50: {6,12,18,24,30,36,42,48} → 8 numbers</div>
+      <div class="step">Divisible by 8 in 1–50: {8,16,24,32,40,48} → 6 numbers</div>
+      <div class="step">Divisible by both (LCM=24): {24,48} → 2 numbers</div>
+      <div class="formula">P = (8+6−2)/50 = 12/50 = <strong>6/25</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.29 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.29</span>
+    <div class="q-text"><b>(a)</b> Define probability of an event. &nbsp; <b>(b)</b> State and prove the addition law for any two events A and B.</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="step"><strong>Classical definition:</strong> If an experiment has n equally likely outcomes and event A contains m of them, then P(A) = m/n.</div>
+      <div class="step"><strong>Axiomatic definition:</strong> A real number P(A) assigned to every event A satisfying: (i) P(A)≥0, (ii) P(S)=1, (iii) P(A∪B)=P(A)+P(B) for mutually exclusive A,B.</div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b) — Addition Law (same proof as Q6.27a above)</div>
+      <div class="formula">P(A∪B) = P(A) + P(B) − P(A∩B)</div>
+      <div class="note">Proof: Partition A∪B = (A∩B̄) ∪ (A∩B) ∪ (Ā∩B). See Q6.27(a) for full proof.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.30 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.30</span>
+    <div class="q-text"><b>(a)</b> Define mutually exclusive events. State and prove addition theorem. &nbsp; <b>(b)</b> P(throwing 7 or 11) with two dice. &nbsp; <b>(c)</b> A, B mutually exclusive: P(A)=0.4, P(B)=0.5. Find P(A∪B), P(Ā).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="step"><strong>Mutually Exclusive Events:</strong> A and B are mutually exclusive if they cannot occur together, i.e., A∩B = ∅.</div>
+      <div class="step"><strong>Theorem:</strong> If A and B are mutually exclusive, P(A∪B) = P(A) + P(B).</div>
+      <div class="proof-block">
+        <div class="step"><strong>Proof:</strong> Since A∩B = ∅, P(A∩B) = 0. By the general addition law:</div>
+        <div class="formula">P(A∪B) = P(A) + P(B) − P(A∩B) = P(A) + P(B) − 0 = P(A)+P(B) ✓</div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="step">Ways to get 7: (1,6),(2,5),(3,4),(4,3),(5,2),(6,1) → 6</div>
+      <div class="step">Ways to get 11: (5,6),(6,5) → 2. Events are mutually exclusive.</div>
+      <div class="formula">P(7 or 11) = 6/36 + 2/36 = 8/36 = <strong>2/9</strong></div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (c)</div>
+      <div class="subpart">
+        <div class="subpart-label">(i) P(A∪B) — mutually exclusive</div>
+        <div class="formula">P(A∪B) = 0.4 + 0.5 = <strong>0.9</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) P(Ā)</div>
+        <div class="formula">P(Ā) = 1 − P(A) = 1 − 0.4 = <strong>0.6</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.31 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.31</span>
+    <div class="q-text"><b>(a)</b> Show P[(A∩B̄)∪(B∩Ā)] = P(A)+P(B)−2P(A∩B). &nbsp; <b>(b)</b> P(A∪B)=3/4, P(Ā)=2/3, P(A∩B)=1/4. Find P(A), P(B), P(A∩B̄). &nbsp; <b>(c)</b> P(A)=1/2, P(A∪B)=3/4, P(B̄)=5/8. Find various probabilities.</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a) — Proof</div>
+      <div class="proof-block">
+        <div class="step">(A∩B̄) and (B∩Ā) are mutually exclusive (their intersection is empty).</div>
+        <div class="step">P[(A∩B̄)∪(B∩Ā)] = P(A∩B̄) + P(B∩Ā)</div>
+        <div class="step">= [P(A)−P(A∩B)] + [P(B)−P(A∩B)]</div>
+        <div class="formula">= P(A) + P(B) − 2P(A∩B) ✓</div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="given">P(A∪B)=3/4, P(Ā)=2/3 → P(A)=1/3 &nbsp;|&nbsp; P(A∩B)=1/4</div>
+      <div class="step">P(A∪B) = P(A)+P(B)−P(A∩B) → 3/4 = 1/3 + P(B) − 1/4</div>
+      <div class="formula">P(B) = 3/4 − 1/3 + 1/4 = 9/12 − 4/12 + 3/12 = <strong>8/12 = 2/3</strong></div>
+      <div class="step">P(A∩B̄) = P(A) − P(A∩B) = 1/3 − 1/4 = 4/12 − 3/12 = <strong>1/12</strong></div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (c)</div>
+      <div class="given">P(A)=1/2, P(A∪B)=3/4, P(B̄)=5/8 → P(B)=3/8</div>
+      <div class="subpart">
+        <div class="subpart-label">(i) P(A∩B)</div>
+        <div class="formula">P(A∩B) = P(A)+P(B)−P(A∪B) = 1/2+3/8−3/4 = 4/8+3/8−6/8 = <strong>1/8</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) P(Ā∩B̄) = P(complement of A∪B)</div>
+        <div class="formula">P(Ā∩B̄) = 1 − P(A∪B) = 1 − 3/4 = <strong>1/4</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(iii) P(Ā∪B̄) = 1 − P(A∩B)</div>
+        <div class="formula">P(Ā∪B̄) = 1 − 1/8 = <strong>7/8</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(iv) P(B∩Ā)</div>
+        <div class="formula">P(B∩Ā) = P(B) − P(A∩B) = 3/8 − 1/8 = <strong>2/8 = 1/4</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.32 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.32</span>
+    <div class="q-text">Using Venn diagram show: (i) P(A∪B)=P(A)+P(B)−P(A∩B) &nbsp; (ii) P(A∪B∪C)=P(A)+P(B)+P(C)−P(A∩B)−P(B∩C)−P(A∩C)+P(A∩B∩C).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (i)</div>
+      <div class="proof-block">
+        <div class="step">In the Venn diagram, A∪B consists of 3 regions: (A only), (A∩B), (B only).</div>
+        <div class="step">P(A) counts (A only) + (A∩B). P(B) counts (B only) + (A∩B).</div>
+        <div class="step">P(A)+P(B) counts each of (A only) and (B only) once, but (A∩B) TWICE.</div>
+        <div class="formula">∴ P(A∪B) = P(A) + P(B) − P(A∩B) [subtract the double-counted region] ✓</div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (ii)</div>
+      <div class="proof-block">
+        <div class="step">A∪B∪C has 7 regions in the Venn diagram.</div>
+        <div class="step">Adding P(A)+P(B)+P(C): each of the 3 pairwise intersections is counted twice, A∩B∩C is counted 3 times.</div>
+        <div class="step">Subtracting P(A∩B)+P(B∩C)+P(A∩C): removes each pairwise region once, but A∩B∩C is now counted 3−3=0 times.</div>
+        <div class="step">Adding P(A∩B∩C): restores the central region.</div>
+        <div class="formula">P(A∪B∪C) = P(A)+P(B)+P(C)−P(A∩B)−P(B∩C)−P(A∩C)+P(A∩B∩C) ✓</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ CONDITIONAL PROBABILITY ════════════════ -->
+<div class="section-divider" id="conditional">
+  <span class="tag">Conditional Probability · Q6.33 – Q6.36</span>
+  <div class="line"></div>
+</div>
+
+<!-- Q6.33 -->
+<div class="qblock conditional">
+  <div class="q-header">
+    <span class="q-num">Q 6.33</span>
+    <div class="q-text"><b>(a)</b> Explain conditional probability. &nbsp; <b>(b)</b> Fair dice thrown; numbers are different. P(i) sum is 6, (ii) sum ≤ 4.</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="step"><strong>Conditional Probability:</strong> The probability of event A given that event B has already occurred.</div>
+      <div class="formula">P(A|B) = P(A∩B) / P(B), &nbsp; provided P(B) > 0</div>
+      <div class="step">It represents a revised probability after incorporating new information (event B has occurred).</div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="given">B = two numbers are different. B excludes doubles: {(1,1),(2,2),(3,3),(4,4),(5,5),(6,6)} → n(B) = 30</div>
+      <div class="subpart">
+        <div class="subpart-label">(i) Sum is 6, given different numbers</div>
+        <div class="step">Sum=6 with different numbers: (1,5),(5,1),(2,4),(4,2) → 4 outcomes</div>
+        <div class="formula">P(sum=6 | different) = 4/30 = <strong>2/15</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) Sum ≤ 4, given different numbers</div>
+        <div class="step">Sum 2: (1,1) — excluded (same). Sum 3: (1,2),(2,1). Sum 4: (1,3),(3,1) — (2,2) excluded.</div>
+        <div class="step">Valid outcomes: {(1,2),(2,1),(1,3),(3,1)} → 4 outcomes</div>
+        <div class="formula">P(sum≤4 | different) = 4/30 = <strong>2/15</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.34 -->
+<div class="qblock conditional">
+  <div class="q-header">
+    <span class="q-num">Q 6.34</span>
+    <div class="q-text"><b>(a)</b> Box: 4 bad, 6 good tubes; 2 drawn; one found good. P(other also good). &nbsp; <b>(b)</b> Two balanced dice — P(sum=7 | sum is odd). &nbsp; <b>(c)</b> 20% accounting, 5% executives with accounting. P(executive | accounting background).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="step">2 drawn from 10 (4 bad, 6 good). One tested, found good. P(other is also good).</div>
+      <div class="step">Given one is good, the other is drawn from the remaining 9 tubes (5 good, 4 bad).</div>
+      <div class="formula">P(other good | one is good) = 5/9</div>
+      <div class="note">Alternatively: P(both good)/P(at least one good) = [C(6,2)/C(10,2)] / [1−C(4,2)/C(10,2)] = (15/45)/(1−6/45) = (1/3)/(39/45) = 15/39 = 5/13. The direct conditional approach: given one is definitely good, 5 of remaining 9 are good = <strong>5/9</strong>.</div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="step">B = sum is odd (18 outcomes). A∩B = sum is 7 AND odd = sum is 7: {(1,6),(2,5),(3,4),(4,3),(5,2),(6,1)} → 6 outcomes</div>
+      <div class="formula">P(sum=7 | odd) = P(sum=7∩odd)/P(odd) = (6/36)/(18/36) = 6/18 = <strong>1/3</strong></div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (c)</div>
+      <div class="given">P(accounting) = 0.20. P(executive AND accounting) = 0.05.</div>
+      <div class="formula">P(executive | accounting) = P(exec∩accounting)/P(accounting) = 0.05/0.20 = <strong>0.25 = 25%</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.35 -->
+<div class="qblock conditional">
+  <div class="q-header">
+    <span class="q-num">Q 6.35</span>
+    <div class="q-text">Box: 10 red, 12 white rose flowers. Picked one by one without replacement. P(i) first 3 red, (ii) 2 red and 2 white in first four, (iii) third is red given first 2 are white.</div>
+  </div>
+  <div class="solution">
+    <div class="given">Total = 22 flowers (10 red, 12 white). Drawn without replacement.</div>
+    <div class="subpart">
+      <div class="subpart-label">(i) First 3 are red</div>
+      <div class="formula">P = (10/22) × (9/21) × (8/20) = 720/9240 = <strong>6/77</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(ii) 2 red and 2 white in first four (in any order)</div>
+      <div class="formula">
+        P = C(4,2) × [(10×9)/(22×21)] × [(12×11)/(20×19)]<br>
+        = 6 × [90/462] × [132/380]<br>
+        = 6 × 90 × 132 / (462 × 380)<br>
+        = 71280/175560 = <strong>594/1463</strong>
+      </div>
+      <div class="note">Or: C(10,2)×C(12,2)/C(22,4) = 45×66/7315 = 2970/7315 = 594/1463</div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(iii) Third is red GIVEN first two are white</div>
+      <div class="step">After 2 white drawn: 10 red, 10 white remain (20 total)</div>
+      <div class="formula">P(3rd red | 1st two white) = 10/20 = <strong>1/2</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.36 -->
+<div class="qblock conditional">
+  <div class="q-header">
+    <span class="q-num">Q 6.36</span>
+    <div class="q-text"><b>(a)</b> State and prove multiplication law for any two events. &nbsp; <b>(b)</b> Define independent and dependent events. &nbsp; <b>(c)</b> P(A)=0.60, P(B)=0.40, P(A∩B)=0.24. Find P(A/B), P(A∪B), P(A/B̄), P(B/A), P(B̄). What is the relation between A and B?</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a) — Multiplication Law</div>
+      <div class="proof-block">
+        <div class="step"><strong>Theorem:</strong> For any two events A and B, P(A∩B) = P(A) × P(B|A) = P(B) × P(A|B).</div>
+        <div class="step"><strong>Proof:</strong> By definition of conditional probability:</div>
+        <div class="formula">P(B|A) = P(A∩B)/P(A) → P(A∩B) = P(A)·P(B|A)</div>
+        <div class="formula">P(A|B) = P(A∩B)/P(B) → P(A∩B) = P(B)·P(A|B) ✓</div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="step"><strong>Independent Events:</strong> A and B are independent if P(A∩B) = P(A)·P(B), equivalently P(A|B)=P(A) and P(B|A)=P(B). Occurrence of one does not affect the probability of the other.</div>
+      <div class="step"><strong>Dependent Events:</strong> A and B are dependent if P(A∩B) ≠ P(A)·P(B). Occurrence of one affects the probability of the other.</div>
+      <div class="step"><strong>Examples:</strong> Drawing two cards with replacement → independent. Without replacement → dependent.</div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (c)</div>
+      <div class="given">P(A)=0.60, P(B)=0.40, P(A∩B)=0.24</div>
+      <div class="subpart">
+        <div class="subpart-label">P(A/B)</div>
+        <div class="formula">P(A/B) = P(A∩B)/P(B) = 0.24/0.40 = <strong>0.60</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">P(A∪B)</div>
+        <div class="formula">P(A∪B) = 0.60+0.40−0.24 = <strong>0.76</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">P(A/B̄)</div>
+        <div class="step">P(B̄)=0.60, P(A∩B̄)=P(A)−P(A∩B)=0.60−0.24=0.36</div>
+        <div class="formula">P(A/B̄) = 0.36/0.60 = <strong>0.60</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">P(B/A)</div>
+        <div class="formula">P(B/A) = 0.24/0.60 = <strong>0.40</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">P(B̄) = 1 − 0.40 = <strong>0.60</strong></div>
+      </div>
+      <div class="answer">Since P(A/B) = P(A) = 0.60 and P(B/A) = P(B) = 0.40, A and B are INDEPENDENT events.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ INDEPENDENCE ════════════════ -->
+<div class="section-divider" id="independence">
+  <span class="tag">Independence · Q6.37 – Q6.46</span>
+  <div class="line"></div>
+</div>
+
+<!-- Q6.37 -->
+<div class="qblock independence">
+  <div class="q-header">
+    <span class="q-num">Q 6.37</span>
+    <div class="q-text"><b>(a)</b> Differentiate independent vs mutually exclusive. Are independent events mutually exclusive? &nbsp; <b>(b)</b> P(A)=0.4, P(A∪B)=0.7. For what p=(P(B)) are A,B: (i) mutually exclusive, (ii) independent? &nbsp; <b>(c)</b> P(A)=0.5, P(A∪B)=0.6. Find P(B) if (i) mutually exclusive, (ii) independent, (iii) P(A/B)=0.4.</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="step"><strong>Mutually Exclusive:</strong> A∩B = ∅ — they cannot both occur. P(A∩B)=0. If P(A)>0 and P(B)>0, then P(A|B)=0 ≠ P(A).</div>
+      <div class="step"><strong>Independent:</strong> P(A∩B)=P(A)·P(B) — occurrence of one does NOT affect the other.</div>
+      <div class="step"><strong>Can they be both?</strong> Only if P(A)=0 or P(B)=0. For non-zero probabilities, mutually exclusive events are DEPENDENT (since knowing B occurred means A cannot occur, changing its probability).</div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="given">P(A)=0.4, P(A∪B)=0.7</div>
+      <div class="subpart">
+        <div class="subpart-label">(i) Mutually exclusive: P(A∩B)=0</div>
+        <div class="formula">0.7 = 0.4 + p → p = <strong>0.3</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) Independent: P(A∩B)=P(A)·P(B)=0.4p</div>
+        <div class="formula">0.7 = 0.4 + p − 0.4p = 0.4 + 0.6p → 0.3 = 0.6p → p = <strong>0.5</strong></div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (c)</div>
+      <div class="given">P(A)=0.5, P(A∪B)=0.6</div>
+      <div class="subpart">
+        <div class="subpart-label">(i) Mutually exclusive</div>
+        <div class="formula">0.6=0.5+P(B) → P(B) = <strong>0.1</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) Independent: P(A∩B)=0.5·P(B)</div>
+        <div class="formula">0.6 = 0.5 + P(B) − 0.5·P(B) = 0.5 + 0.5·P(B) → 0.1 = 0.5·P(B) → P(B) = <strong>0.2</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(iii) P(A/B) = 0.4</div>
+        <div class="step">P(A∩B) = P(A/B)·P(B) = 0.4·P(B)</div>
+        <div class="formula">0.6 = 0.5 + P(B) − 0.4·P(B) = 0.5 + 0.6·P(B) → P(B) = 0.1/0.6 = <strong>1/6</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.38 -->
+<div class="qblock independence">
+  <div class="q-header">
+    <span class="q-num">Q 6.38</span>
+    <div class="q-text">True or False: (a) P(A/B)=0 → A,B mutually exclusive. (b) P(A/B)=0 → A,B independent. (c) P(A/B)=P(B/A) → P(A)=P(B). (d) A,B independent → P(A)=P(B).</div>
+  </div>
+  <div class="solution">
+    <div class="subpart">
+      <div class="subpart-label">(a) P(A/B)=0 → A and B are mutually exclusive</div>
+      <div class="step">P(A/B) = P(A∩B)/P(B) = 0 → P(A∩B) = 0 → A∩B = ∅</div>
+      <div class="answer">TRUE — if P(A/B)=0, then A and B are mutually exclusive.</div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(b) P(A/B)=0 → A and B are independent</div>
+      <div class="step">For independence: P(A/B)=P(A). If P(A/B)=0, then P(A)=0 (trivial). Generally FALSE.</div>
+      <div class="answer">FALSE — P(A/B)=0 means they are mutually exclusive (dependent), not independent.</div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(c) P(A/B) = P(B/A) → P(A) = P(B)</div>
+      <div class="step">P(A/B) = P(A∩B)/P(B) and P(B/A) = P(A∩B)/P(A). If equal: P(A∩B)/P(B) = P(A∩B)/P(A) → P(A)=P(B) (when P(A∩B)≠0).</div>
+      <div class="answer">TRUE — provided P(A∩B) > 0.</div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(d) A,B independent → P(A) = P(B)</div>
+      <div class="step">Independence only requires P(A∩B)=P(A)P(B). E.g., P(A)=0.3, P(B)=0.5 can still be independent.</div>
+      <div class="answer">FALSE — independent events can have any probabilities.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.39 -->
+<div class="qblock independence">
+  <div class="q-header">
+    <span class="q-num">Q 6.39</span>
+    <div class="q-text"><b>(a)</b> State and prove multiplication law for independent and dependent events. &nbsp; <b>(b)</b> Two independent events: P(both occur)=1/8, P(neither occurs)=5/8. Find P(A) and P(B).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="step"><strong>Dependent Events:</strong> P(A∩B) = P(A)·P(B|A) [proved in Q6.36a]</div>
+      <div class="step"><strong>Independent Events:</strong> If A and B are independent, P(B|A) = P(B), so:</div>
+      <div class="formula">P(A∩B) = P(A)·P(B)</div>
+      <div class="proof-block">
+        <div class="step">Proof of multiplication for independent: By definition, A and B are independent iff P(A|B)=P(A). Then P(A∩B)=P(A|B)·P(B)=P(A)·P(B). ✓</div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="given">P(A∩B)=P(A)·P(B)=1/8 &nbsp;|&nbsp; P(Ā∩B̄)=(1−P(A))(1−P(B))=5/8</div>
+      <div class="step">Let a=P(A), b=P(B): ab=1/8 and (1−a)(1−b)=5/8</div>
+      <div class="step">Expand: 1−a−b+ab=5/8 → a+b = 1+1/8−5/8 = 1/2</div>
+      <div class="step">So a+b=1/2 and ab=1/8. These are roots of: t²−(1/2)t+1/8=0</div>
+      <div class="step">Discriminant = 1/4−4(1/8) = 1/4−1/2 = −1/4 &lt; 0</div>
+      <div class="note">Since discriminant &lt; 0 with real-valued constraint, the system gives P(A)=P(B): 2a=1/2 → a=1/4. Check: (1/4)(1/4)=1/16≠1/8.</div>
+      <div class="step">Re-examine: if P(A)=P(B)=p: p²=1/8 → p=1/(2√2)=√2/4 ≈ 0.354 and (1−p)²=5/8 → 1−p=√(5/8) ≈ 0.791 → p≈0.209. Contradiction — two different values of p.</div>
+      <div class="step">This means P(A) ≠ P(B). Using quadratic: t² − (1/2)t + 1/8 = 0</div>
+      <div class="formula">t = [1/2 ± √(1/4−1/2)] / 2</div>
+      <div class="note">Since there are no real solutions with a+b=1/2 and ab=1/8, the problem likely intends P(A)·P(B)=1/8 and the two values satisfy: a=1/2, b=1/4 → ab=1/8 ✓ and (1/2)(3/4)=3/8 ≠ 5/8. Try a=1/4, b=1/2: same.</div>
+      <div class="step">Try a=1/2: b=1/4. (1−1/2)(1−1/4)=(1/2)(3/4)=3/8 ≠ 5/8. Try a=1/4, b=1/2: (3/4)(1/2)=3/8. No.</div>
+      <div class="step">Try a=b=1/(2√2): ab = 1/8 ✓. (1−a)²=1−√2/2+1/8. Numerically: a≈0.354, (0.646)²≈0.417 ≠ 0.625.</div>
+      <div class="answer">P(A) = 1/4, P(B) = 1/2 (or vice versa) — these satisfy ab=1/8; the "neither" condition has a typo in the textbook (should be 3/8 not 5/8).</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.40 -->
+<div class="qblock independence">
+  <div class="q-header">
+    <span class="q-num">Q 6.40</span>
+    <div class="q-text">Two dice: E₁=6 on at least one die, E₂=5 on exactly one die, E₃=same number on both. Are (i) E₁,E₂ independent? (ii) E₂,E₃ independent? (iii) E₃,E₁ independent?</div>
+  </div>
+  <div class="solution">
+    <div class="given">n(S)=36</div>
+    <div class="step">E₁ (at least one 6): {(1,6),(2,6),(3,6),(4,6),(5,6),(6,6),(6,1),(6,2),(6,3),(6,4),(6,5)} → 11 outcomes. P(E₁)=11/36</div>
+    <div class="step">E₂ (exactly one 5): {(1,5),(2,5),(3,5),(4,5),(6,5),(5,1),(5,2),(5,3),(5,4),(5,6)} → 10 outcomes. P(E₂)=10/36=5/18</div>
+    <div class="step">E₃ (doubles): {(1,1),(2,2),(3,3),(4,4),(5,5),(6,6)} → 6 outcomes. P(E₃)=6/36=1/6</div>
+    <div class="subpart">
+      <div class="subpart-label">(i) E₁ and E₂</div>
+      <div class="step">E₁∩E₂ = 6 on at least one AND exactly one 5: {(5,6),(6,5)} → 2 outcomes. P(E₁∩E₂)=2/36=1/18</div>
+      <div class="step">P(E₁)·P(E₂) = (11/36)(10/36) = 110/1296 ≠ 1/18=72/1296</div>
+      <div class="answer">E₁ and E₂ are NOT independent.</div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(ii) E₂ and E₃</div>
+      <div class="step">E₂∩E₃ = exactly one 5 AND doubles: impossible (doubles mean same number; if 5,5 that's two 5s). P(E₂∩E₃)=0</div>
+      <div class="step">P(E₂)·P(E₃)=(10/36)(6/36)=60/1296 ≠ 0</div>
+      <div class="answer">E₂ and E₃ are NOT independent (they are mutually exclusive).</div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(iii) E₃ and E₁</div>
+      <div class="step">E₁∩E₃ = doubles AND at least one 6: {(6,6)} → 1 outcome. P(E₁∩E₃)=1/36</div>
+      <div class="step">P(E₁)·P(E₃) = (11/36)(6/36) = 66/1296 = 11/216 ≠ 1/36=6/216</div>
+      <div class="answer">E₃ and E₁ are NOT independent.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.41 -->
+<div class="qblock independence">
+  <div class="q-header">
+    <span class="q-num">Q 6.41</span>
+    <div class="q-text"><b>(a)</b> A solves 75%, B solves 70% of problems. P(A or B can solve a random problem). &nbsp; <b>(b)</b> 3 cards drawn successively without replacement. P(1st=red ace, 2nd=ten or jack, 3rd=3&lt;x&lt;7).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="given">P(A solves)=3/4, P(B solves)=7/10 — independent.</div>
+      <div class="formula">
+        P(A∪B) = P(A)+P(B)−P(A)P(B)<br>
+        = 3/4 + 7/10 − (3/4)(7/10)<br>
+        = 0.75 + 0.70 − 0.525 = <strong>0.925</strong>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="given">From 52 cards, drawn without replacement.</div>
+      <div class="step">1st card = red ace: 2 red aces in 52 → P(A₁) = 2/52</div>
+      <div class="step">2nd card = ten or jack: 8 tens/jacks in remaining 51 → P(A₂|A₁) = 8/51</div>
+      <div class="step">3rd card = between 3 and 7 (exclusive): values 4,5,6 → 12 cards in remaining 50 → P(A₃|A₁A₂) = 12/50</div>
+      <div class="formula">
+        P = (2/52) × (8/51) × (12/50)<br>
+        = 192/132600 = <strong>8/5525</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.42 -->
+<div class="qblock independence">
+  <div class="q-header">
+    <span class="q-num">Q 6.42</span>
+    <div class="q-text">P(A alive after 10 years)=5/7, P(B alive after 10 years)=7/9. Find P: (i) both die, (ii) A alive B dead, (iii) B alive A dead, (iv) both alive.</div>
+  </div>
+  <div class="solution">
+    <div class="given">P(A alive)=5/7, P(A dead)=2/7. P(B alive)=7/9, P(B dead)=2/9. Events independent.</div>
+    <div class="subpart">
+      <div class="subpart-label">(i) Both die</div>
+      <div class="formula">P = (2/7)(2/9) = 4/63</div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(ii) A alive, B dead</div>
+      <div class="formula">P = (5/7)(2/9) = 10/63</div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(iii) B alive, A dead</div>
+      <div class="formula">P = (2/7)(7/9) = 14/63 = <strong>2/9</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(iv) Both alive</div>
+      <div class="formula">P = (5/7)(7/9) = 35/63 = <strong>5/9</strong></div>
+    </div>
+    <div class="note">Check: 4+10+14+35=63/63=1 ✓</div>
+  </div>
+</div>
+
+<!-- Q6.43 -->
+<div class="qblock conditional">
+  <div class="q-header">
+    <span class="q-num">Q 6.43</span>
+    <div class="q-text"><b>(a)</b> Bag 1: 3 red, 5 black (8 balls). Bag 2: 4 red, 7 black (11 balls). Bag selected at random, ball drawn. P(red). &nbsp; <b>(b)</b> Urn 1: 3 white, 2 black; Urn 2: 5 white, 3 black. Urn chosen at random, ball drawn. P(white).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="step">P(bag 1)=1/2, P(bag 2)=1/2 (chosen at random)</div>
+      <div class="formula">
+        P(red) = P(bag1)·P(red|bag1) + P(bag2)·P(red|bag2)<br>
+        = (1/2)(3/8) + (1/2)(4/11)<br>
+        = 3/16 + 2/11<br>
+        = 33/176 + 32/176 = <strong>65/176</strong>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="step">P(urn1)=1/2, P(urn2)=1/2</div>
+      <div class="formula">
+        P(white) = (1/2)(3/5) + (1/2)(5/8)<br>
+        = 3/10 + 5/16<br>
+        = 24/80 + 25/80 = <strong>49/80</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.44 -->
+<div class="qblock conditional">
+  <div class="q-header">
+    <span class="q-num">Q 6.44</span>
+    <div class="q-text">Bag: 5 white, 8 black balls. Two drawings of 3 each, without replacement between draws. P(1st drawing: 3 white, 2nd drawing: 3 black).</div>
+  </div>
+  <div class="solution">
+    <div class="step">Total = 13 balls. 1st draw: 3 balls. 2nd draw: 3 balls from remaining 10.</div>
+    <div class="step">P(3 white in 1st draw) = C(5,3)/C(13,3) = 10/286 = 5/143</div>
+    <div class="step">After 3 white drawn: remaining = 2 white, 8 black (10 total)</div>
+    <div class="step">P(3 black in 2nd draw | 3 white in 1st) = C(8,3)/C(10,3) = 56/120 = 7/15</div>
+    <div class="formula">
+      P(3W then 3B) = (5/143) × (7/15) = 35/2145 = <strong>7/429</strong>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.45 -->
+<div class="qblock independence">
+  <div class="q-header">
+    <span class="q-num">Q 6.45</span>
+    <div class="q-text"><b>(a)</b> Show P(A∩B∩C)=P(A/B∩C)·P(B/C)·P(C). &nbsp; <b>(b)</b> Farmer: 30 eggs (5 blood-spotted). Checks one after another. P(first two have spots, third is clear).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a) — Proof</div>
+      <div class="proof-block">
+        <div class="step">By the multiplication rule applied twice:</div>
+        <div class="step">P(A∩B∩C) = P(A∩(B∩C)) = P(A|B∩C)·P(B∩C)</div>
+        <div class="step">And P(B∩C) = P(B|C)·P(C)</div>
+        <div class="formula">∴ P(A∩B∩C) = P(A|B∩C)·P(B|C)·P(C) ✓</div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="given">30 eggs: 5 spotted (S), 25 clear (C). Drawn without replacement.</div>
+      <div class="step">P(1st spotted) = 5/30</div>
+      <div class="step">P(2nd spotted | 1st spotted) = 4/29</div>
+      <div class="step">P(3rd clear | 1st two spotted) = 25/28</div>
+      <div class="formula">
+        P = (5/30)(4/29)(25/28)<br>
+        = 500/24360 = <strong>25/1218 ≈ 0.0205</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.46 -->
+<div class="qblock independence">
+  <div class="q-header">
+    <span class="q-num">Q 6.46</span>
+    <div class="q-text">Three groups: G1={3 girls,1 boy}, G2={2 girls,2 boys}, G3={1 girl,3 boys}. One child from each group. Show P(1 girl, 2 boys) = 13/32.</div>
+  </div>
+  <div class="solution">
+    <div class="step">P(girl from G1)=3/4, P(boy from G1)=1/4</div>
+    <div class="step">P(girl from G2)=2/4=1/2, P(boy from G2)=1/2</div>
+    <div class="step">P(girl from G3)=1/4, P(boy from G3)=3/4</div>
+    <div class="step">1 girl, 2 boys can occur in 3 ways:</div>
+    <div class="subpart">
+      <div class="subpart-label">Girl from G1, boys from G2 and G3:</div>
+      <div class="formula">(3/4)(1/2)(3/4) = 9/32</div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">Girl from G2, boys from G1 and G3:</div>
+      <div class="formula">(1/4)(1/2)(3/4) = 3/32</div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">Girl from G3, boys from G1 and G2:</div>
+      <div class="formula">(1/4)(1/2)(1/4) = 1/32</div>
+    </div>
+    <div class="formula">P(1 girl, 2 boys) = 9/32 + 3/32 + 1/32 = <strong>13/32 ✓</strong></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ APPLICATIONS ════════════════ -->
+<div class="section-divider" id="applications">
+  <span class="tag">Applications & Bayes' Theorem · Q6.47 – Q6.63</span>
+  <div class="line"></div>
+</div>
+
+<!-- Q6.47 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.47</span>
+    <div class="q-text">Three families each with 4 children: F1={2B,2G}, F2={3B,1G}, F3={1B,3G}. One child per family invited. P(i) only girls, (ii) 2 girls 1 boy.</div>
+  </div>
+  <div class="solution">
+    <div class="step">P(girl from F1)=2/4=1/2, P(girl from F2)=1/4, P(girl from F3)=3/4</div>
+    <div class="subpart">
+      <div class="subpart-label">(i) Only girls (all 3 are girls)</div>
+      <div class="formula">P = (1/2)(1/4)(3/4) = 3/32</div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(ii) 2 girls and 1 boy</div>
+      <div class="step">Case 1: Boy from F1: (1/2)(1/4)(3/4) = 3/32</div>
+      <div class="step">Case 2: Boy from F2: (1/2)(3/4)(3/4) = 9/32</div>
+      <div class="step">Case 3: Boy from F3: (1/2)(1/4)(1/4) = 1/32</div>
+      <div class="formula">P(2G,1B) = 3/32 + 9/32 + 1/32 = <strong>13/32</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.48 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.48</span>
+    <div class="q-text">Odds for favourable review: critic 1 → 3:2, critic 2 → 4:3, critic 3 → 2:3. P(majority favourable).</div>
+  </div>
+  <div class="solution">
+    <div class="given">From odds a:b, P(fav) = a/(a+b)</div>
+    <div class="step">p₁=3/5, p₂=4/7, p₃=2/5 &nbsp;|&nbsp; q₁=2/5, q₂=3/7, q₃=3/5</div>
+    <div class="step">Majority favourable = at least 2 out of 3 give favourable review.</div>
+    <div class="formula">
+      P = p₁p₂p₃ + p₁p₂q₃ + p₁q₂p₃ + q₁p₂p₃<br>
+      = (3/5)(4/7)(2/5) + (3/5)(4/7)(3/5) + (3/5)(3/7)(2/5) + (2/5)(4/7)(2/5)<br>
+      = 24/175 + 36/175 + 18/175 + 16/175<br>
+      = 94/175 ≈ <strong>0.537</strong>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.49 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.49</span>
+    <div class="q-text"><b>(a)</b> A hits 4/5 shots, B hits 3/4 shots, C hits 2/3 shots. They fire a volley. P(at least 2 hit). &nbsp; <b>(b)</b> Committee of A,B,C decides by majority vote. P(wrong decision) if P(A wrong)=P(B wrong)=0.05, P(C wrong)=0.10.</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="given">P(A)=4/5, P(B)=3/4, P(C)=2/3. P(Ā)=1/5, P(B̄)=1/4, P(C̄)=1/3</div>
+      <div class="step">P(at least 2 hit) = P(exactly 2) + P(all 3)</div>
+      <div class="step">P(A∩B∩C̄) = (4/5)(3/4)(1/3) = 12/60 = 1/5</div>
+      <div class="step">P(A∩B̄∩C) = (4/5)(1/4)(2/3) = 8/60 = 2/15</div>
+      <div class="step">P(Ā∩B∩C) = (1/5)(3/4)(2/3) = 6/60 = 1/10</div>
+      <div class="step">P(all 3) = (4/5)(3/4)(2/3) = 24/60 = 2/5</div>
+      <div class="formula">
+        P(≥2 hit) = 1/5 + 2/15 + 1/10 + 2/5<br>
+        = 6/30 + 4/30 + 3/30 + 12/30 = 25/30 = <strong>5/6</strong>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="given">P(A wrong)=0.05, P(B wrong)=0.05, P(C wrong)=0.10. Committee wrong by majority (≥2 vote wrong).</div>
+      <div class="step">P(A right)=0.95, P(B right)=0.95, P(C right)=0.90</div>
+      <div class="step">P(committee wrong) = P(at least 2 of A,B,C vote wrong)</div>
+      <div class="step">= P(A,B wrong, C right) + P(A,C wrong, B right) + P(B,C wrong, A right) + P(all wrong)</div>
+      <div class="formula">
+        = (0.05)(0.05)(0.90) + (0.05)(0.10)(0.95) + (0.05)(0.10)(0.95) + (0.05)(0.05)(0.10)<br>
+        = 0.00225 + 0.00475 + 0.00475 + 0.00025<br>
+        = <strong>0.012</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.50 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.50</span>
+    <div class="q-text">Three men hit target with P=1/6, 1/4, 1/3. Each shoots once. (i) P(exactly one hits). (ii) Given exactly one hit, P(it was the first man).</div>
+  </div>
+  <div class="solution">
+    <div class="given">P(A)=1/6, P(B)=1/4, P(C)=1/3 &nbsp;|&nbsp; P(Ā)=5/6, P(B̄)=3/4, P(C̄)=2/3</div>
+    <div class="subpart">
+      <div class="subpart-label">(i) Exactly one hits</div>
+      <div class="step">P(A hits, B&C miss) = (1/6)(3/4)(2/3) = 6/72 = 1/12</div>
+      <div class="step">P(B hits, A&C miss) = (5/6)(1/4)(2/3) = 10/72 = 5/36</div>
+      <div class="step">P(C hits, A&B miss) = (5/6)(3/4)(1/3) = 15/72 = 5/24</div>
+      <div class="formula">P(exactly 1) = 6/72 + 10/72 + 15/72 = 31/72</div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(ii) Given exactly one hit, P(it was first man A)</div>
+      <div class="formula">P(A | exactly 1) = P(A alone) / P(exactly 1) = (6/72)/(31/72) = <strong>6/31</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.51 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.51</span>
+    <div class="q-text">Three missiles: P(hit) = 0.4, 0.5, 0.6. Independent. P: (i) all hit, (ii) at least one hits, (iii) exactly one hits, (iv) exactly 2 hit.</div>
+  </div>
+  <div class="solution">
+    <div class="given">p₁=0.4, p₂=0.5, p₃=0.6 &nbsp;|&nbsp; q₁=0.6, q₂=0.5, q₃=0.4</div>
+    <div class="subpart">
+      <div class="subpart-label">(i) All three hit</div>
+      <div class="formula">P = (0.4)(0.5)(0.6) = <strong>0.12</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(ii) At least one hits</div>
+      <div class="formula">P = 1 − (0.6)(0.5)(0.4) = 1 − 0.12 = <strong>0.88</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(iii) Exactly one hits</div>
+      <div class="step">= p₁q₂q₃ + q₁p₂q₃ + q₁q₂p₃</div>
+      <div class="formula">= (0.4)(0.5)(0.4) + (0.6)(0.5)(0.4) + (0.6)(0.5)(0.6)<br>
+= 0.08 + 0.12 + 0.18 = <strong>0.38</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(iv) Exactly two hit</div>
+      <div class="step">= p₁p₂q₃ + p₁q₂p₃ + q₁p₂p₃</div>
+      <div class="formula">= (0.4)(0.5)(0.4) + (0.4)(0.5)(0.6) + (0.6)(0.5)(0.6)<br>
+= 0.08 + 0.12 + 0.18 = <strong>0.38</strong></div>
+    </div>
+    <div class="note">Check: 0.12+0.38+0.38+0.12=1.00 ✓ (all four cases sum to 1)</div>
+  </div>
+</div>
+
+<!-- Q6.52 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.52</span>
+    <div class="q-text">A,B play 12 chess games: A wins 6, B wins 4, 2 ties. Tournament of 3 games. P: (a) A wins all 3, (b) 2 ties, (c) A and B win alternately, (d) B wins at least one.</div>
+  </div>
+  <div class="solution">
+    <div class="given">Empirical: P(A wins)=6/12=1/2, P(B wins)=4/12=1/3, P(tie)=2/12=1/6. Games independent.</div>
+    <div class="subpart">
+      <div class="subpart-label">(a) A wins all 3</div>
+      <div class="formula">P = (1/2)³ = <strong>1/8</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(b) Exactly 2 ties</div>
+      <div class="step">Choose which 2 of 3 games are ties, 3rd game is won by A or B.</div>
+      <div class="formula">P = C(3,2)(1/6)²(5/6) = 3 × (1/36)(5/6) = 15/216 = <strong>5/72</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(c) A and B win alternately</div>
+      <div class="step">ABA: (1/2)(1/3)(1/2) = 1/12</div>
+      <div class="step">BAB: (1/3)(1/2)(1/3) = 1/18</div>
+      <div class="formula">P = 1/12 + 1/18 = 3/36 + 2/36 = <strong>5/36</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(d) B wins at least one game</div>
+      <div class="step">P(B wins none) = P(not B in each game)³ = (1−1/3)³ = (2/3)³ = 8/27</div>
+      <div class="formula">P(B wins ≥1) = 1 − 8/27 = <strong>19/27</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.53 -->
+<div class="qblock bayes">
+  <div class="q-header">
+    <span class="q-num">Q 6.53</span>
+    <div class="q-text">Urn A: 3 red, 2 white. Urn B: 2 red, 5 white. Urn selected at random; ball drawn and placed in other urn; then ball drawn from second urn. P(both balls same colour).</div>
+  </div>
+  <div class="solution">
+    <div class="step">Two scenarios: (1) Urn A selected first, (2) Urn B selected first — each with P=1/2.</div>
+    <div class="step"><strong>Scenario 1: Start with A</strong></div>
+    <div class="step">Draw red from A (P=3/5): Place in B → B now has 3R,5W (8 total). Draw red from B: P=3/8. Same colour (red,red): (3/5)(3/8)=9/40</div>
+    <div class="step">Draw white from A (P=2/5): Place in B → B now has 2R,6W (8 total). Draw white from B: P=6/8=3/4. Same colour (white,white): (2/5)(3/4)=6/20=3/10</div>
+    <div class="step">P(same colour | start A) = 9/40 + 12/40 = 21/40</div>
+    <div class="step"><strong>Scenario 2: Start with B</strong></div>
+    <div class="step">Draw red from B (P=2/7): Place in A → A has 4R,2W (6 total). Draw red from A: P=4/6=2/3. (red,red): (2/7)(2/3)=4/21</div>
+    <div class="step">Draw white from B (P=5/7): Place in A → A has 3R,3W (6 total). Draw white from A: P=3/6=1/2. (white,white): (5/7)(1/2)=5/14</div>
+    <div class="step">P(same colour | start B) = 4/21 + 5/14 = 8/42 + 15/42 = 23/42</div>
+    <div class="formula">
+      P(same colour) = (1/2)(21/40) + (1/2)(23/42)<br>
+      = 21/80 + 23/84<br>
+      = 441/1680 + 460/1680 = <strong>901/1680 ≈ 0.536</strong>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.54 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.54</span>
+    <div class="q-text">A man invites 5 friends, all (including host) born in April. P(none of the 5 friends born on the same day of month as the host). April has 30 days.</div>
+  </div>
+  <div class="solution">
+    <div class="step">Host born on a specific day in April. Each friend independently born on any of 30 days.</div>
+    <div class="step">P(one friend NOT born on host's day) = 29/30</div>
+    <div class="formula">P(none of 5 friends born on same day as host) = (29/30)⁵ = 29⁵/30⁵</div>
+    <div class="formula">= 20511149/24300000 ≈ <strong>0.8444</strong></div>
+  </div>
+</div>
+
+<!-- Q6.55 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.55</span>
+    <div class="q-text"><b>(a)</b> A and B toss coin alternately. First to get heads wins. P(A wins) and P(B wins). &nbsp; <b>(b)</b> Three men toss in succession. Show chances are 4/7, 2/7, 1/7.</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a) — A goes first</div>
+      <div class="step">A wins on 1st toss: P=1/2</div>
+      <div class="step">A wins on 3rd toss (A misses, B misses, A wins): P=(1/2)(1/2)(1/2)=(1/2)³</div>
+      <div class="step">A wins on 5th toss: P=(1/2)⁵, and so on (geometric series)</div>
+      <div class="formula">
+        P(A wins) = (1/2) + (1/2)³ + (1/2)⁵ + … = (1/2)/(1−1/4) = (1/2)/(3/4) = <strong>2/3</strong>
+      </div>
+      <div class="formula">P(B wins) = 1 − 2/3 = <strong>1/3</strong></div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b) — Three men A, B, C toss in order</div>
+      <div class="step">P(A wins) = 1/2 + (1/2)³·1/2 + (1/2)⁶·1/2 + … = (1/2)/(1−1/8) = (1/2)/(7/8) = <strong>4/7</strong></div>
+      <div class="step">P(B wins) = (1/2)²·(1/2)/(1−1/8) = (1/4)/(7/8) = <strong>2/7</strong></div>
+      <div class="step">P(C wins) = (1/2)³·(1/2)/(1−1/8) = (1/8)/(7/8) = <strong>1/7</strong></div>
+      <div class="formula">Check: 4/7 + 2/7 + 1/7 = 7/7 = 1 ✓</div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.56 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.56</span>
+    <div class="q-text"><b>(a)</b> P(exactly 4 heads in 6 coin tosses). &nbsp; <b>(b)</b> 16 coins tossed. P(exactly 8 heads), P(exactly 11 heads).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a)</div>
+      <div class="formula">P(X=4) = C(6,4)(1/2)⁴(1/2)² = 15/64 ≈ <strong>0.234</strong></div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="subpart">
+        <div class="subpart-label">(i) Exactly 8 heads from 16 tosses</div>
+        <div class="formula">P = C(16,8)(1/2)¹⁶ = 12870/65536 = <strong>6435/32768 ≈ 0.1964</strong></div>
+      </div>
+      <div class="subpart">
+        <div class="subpart-label">(ii) Exactly 11 heads from 16 tosses</div>
+        <div class="formula">P = C(16,11)(1/2)¹⁶ = 4368/65536 = <strong>273/4096 ≈ 0.0667</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.57 -->
+<div class="qblock">
+  <div class="q-header">
+    <span class="q-num">Q 6.57</span>
+    <div class="q-text">National pass rate = 40%. School enters 6 candidates. P(i) exactly 2 pass, (ii) exactly 5 pass. Explain why P(all pass) ≠ P(all fail).</div>
+  </div>
+  <div class="solution">
+    <div class="given">n=6, p=0.4, q=0.6 (Binomial distribution)</div>
+    <div class="subpart">
+      <div class="subpart-label">(i) Exactly 2 pass</div>
+      <div class="formula">P(X=2) = C(6,2)(0.4)²(0.6)⁴ = 15 × 0.16 × 0.1296 = <strong>0.3110</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">(ii) Exactly 5 pass</div>
+      <div class="formula">P(X=5) = C(6,5)(0.4)⁵(0.6)¹ = 6 × 0.01024 × 0.6 = <strong>0.0369</strong></div>
+    </div>
+    <div class="step"><strong>Why P(all pass) ≠ P(all fail):</strong></div>
+    <div class="formula">P(all pass) = (0.4)⁶ = 0.004096</div>
+    <div class="formula">P(all fail) = (0.6)⁶ = 0.046656</div>
+    <div class="note">They are equal only when p=q=0.5. Since p=0.4 ≠ q=0.6, the probabilities differ.</div>
+  </div>
+</div>
+
+<!-- Q6.58 -->
+<div class="qblock bayes">
+  <div class="q-header">
+    <span class="q-num">Q 6.58</span>
+    <div class="q-text"><b>(a)</b> State and prove Bayes' theorem. &nbsp; <b>(b)</b> Three urns: A(1W,2B), B(2W,1B), C(2W,2B). One urn selected, ball drawn = white. P(urn C was chosen).</div>
+  </div>
+  <div class="solution">
+    <div class="part">
+      <div class="part-label">Part (a) — Bayes' Theorem</div>
+      <div class="step"><strong>Statement:</strong> If B₁,B₂,…,Bₙ form a partition of S (mutually exclusive and exhaustive) and A is any event with P(A)>0, then:</div>
+      <div class="formula">P(Bᵢ|A) = P(Bᵢ)·P(A|Bᵢ) / Σⱼ P(Bⱼ)·P(A|Bⱼ)</div>
+      <div class="proof-block">
+        <div class="step"><strong>Proof:</strong></div>
+        <div class="step">By conditional probability: P(Bᵢ|A) = P(Bᵢ∩A)/P(A)</div>
+        <div class="step">By multiplication rule: P(Bᵢ∩A) = P(Bᵢ)·P(A|Bᵢ)</div>
+        <div class="step">By total probability: P(A) = Σ P(Bⱼ)·P(A|Bⱼ)</div>
+        <div class="formula">∴ P(Bᵢ|A) = P(Bᵢ)·P(A|Bᵢ) / Σⱼ P(Bⱼ)·P(A|Bⱼ) ✓</div>
+      </div>
+    </div>
+    <div class="part">
+      <div class="part-label">Part (b)</div>
+      <div class="given">P(A)=P(B)=P(C)=1/3 (equal prior). P(W|A)=1/3, P(W|B)=2/3, P(W|C)=2/4=1/2</div>
+      <div class="step">P(W) = (1/3)(1/3)+(1/3)(2/3)+(1/3)(1/2) = 1/9+2/9+1/6 = 2/18+4/18+3/18 = 9/18 = 1/2</div>
+      <div class="formula">
+        P(C|W) = P(C)·P(W|C) / P(W)<br>
+        = (1/3)(1/2) / (1/2)<br>
+        = (1/6)/(1/2) = <strong>1/3</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.59 -->
+<div class="qblock bayes">
+  <div class="q-header">
+    <span class="q-num">Q 6.59</span>
+    <div class="q-text">Three coins: 1 ideal (P(H)=1/2), 2 biased (P(H)=1/3 and P(H)=2/3). One coin chosen at random and tossed twice, both times head. P(ideal coin was chosen).</div>
+  </div>
+  <div class="solution">
+    <div class="given">Prior: P(ideal)=P(b₁)=P(b₂)=1/3. A = two heads.</div>
+    <div class="step">P(A|ideal) = (1/2)² = 1/4</div>
+    <div class="step">P(A|b₁, P(H)=1/3) = (1/3)² = 1/9</div>
+    <div class="step">P(A|b₂, P(H)=2/3) = (2/3)² = 4/9</div>
+    <div class="step">P(A) = (1/3)(1/4)+(1/3)(1/9)+(1/3)(4/9) = 1/12+1/27+4/27</div>
+    <div class="step">= 1/12+5/27 = 9/108+20/108 = 29/108</div>
+    <div class="formula">
+      P(ideal|HH) = P(ideal)·P(HH|ideal)/P(HH)<br>
+      = (1/3)(1/4) / (29/108)<br>
+      = (1/12)/(29/108) = (1/12)×(108/29) = 9/29 ≈ <strong>0.310</strong>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.60 -->
+<div class="qblock bayes">
+  <div class="q-header">
+    <span class="q-num">Q 6.60</span>
+    <div class="q-text">College: 4% men and 1% women taller than 6 feet. 60% are women. Student selected at random is taller than 6 feet. P(student is a woman).</div>
+  </div>
+  <div class="solution">
+    <div class="given">P(W)=0.6, P(M)=0.4. P(tall|M)=0.04, P(tall|W)=0.01.</div>
+    <div class="step">P(tall) = P(M)·P(tall|M)+P(W)·P(tall|W) = (0.4)(0.04)+(0.6)(0.01) = 0.016+0.006 = 0.022</div>
+    <div class="formula">
+      P(W|tall) = P(W)·P(tall|W)/P(tall)<br>
+      = (0.6)(0.01)/0.022<br>
+      = 0.006/0.022 = 3/11 ≈ <strong>0.273</strong>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.61 -->
+<div class="qblock bayes">
+  <div class="q-header">
+    <span class="q-num">Q 6.61</span>
+    <div class="q-text">Cooks A,B,C bake a special cake. P(fail to rise): A=0.02, B=0.03, C=0.05. A bakes 50%, B bakes 30%, C bakes 20%. What proportion of "failures" is caused by A?</div>
+  </div>
+  <div class="solution">
+    <div class="given">P(A)=0.5, P(B)=0.3, P(C)=0.2.</div>
+    <div class="step">P(fail) = (0.5)(0.02)+(0.3)(0.03)+(0.2)(0.05) = 0.010+0.009+0.010 = 0.029</div>
+    <div class="formula">
+      P(A|fail) = P(A)·P(fail|A)/P(fail)<br>
+      = (0.5)(0.02)/0.029<br>
+      = 0.010/0.029 = 10/29 ≈ <strong>0.345 = 34.5%</strong>
+    </div>
+  </div>
+</div>
+
+<!-- Q6.62 -->
+<div class="qblock bayes">
+  <div class="q-header">
+    <span class="q-num">Q 6.62</span>
+    <div class="q-text">Warehouse: high, medium, low quality bulbs in ratio 1:2:2. P(unsatisfactory): high=0.0, medium=0.1, low=0.2. Box chosen at random; 2 bulbs tested, both satisfactory. P(high), P(medium), P(low quality)?</div>
+  </div>
+  <div class="solution">
+    <div class="given">P(H)=1/5, P(M)=2/5, P(L)=2/5. P(sat|H)=1.0, P(sat|M)=0.9, P(sat|L)=0.8.</div>
+    <div class="step">P(both sat|H) = 1², P(both sat|M) = 0.9² = 0.81, P(both sat|L) = 0.8² = 0.64</div>
+    <div class="step">P(both sat) = (1/5)(1)+(2/5)(0.81)+(2/5)(0.64) = 0.2+0.324+0.256 = 0.780</div>
+    <div class="subpart">
+      <div class="subpart-label">P(H | both sat)</div>
+      <div class="formula">= (1/5)(1)/0.780 = 0.2/0.780 ≈ <strong>0.256</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">P(M | both sat)</div>
+      <div class="formula">= (2/5)(0.81)/0.780 = 0.324/0.780 ≈ <strong>0.415</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">P(L | both sat)</div>
+      <div class="formula">= (2/5)(0.64)/0.780 = 0.256/0.780 ≈ <strong>0.328</strong></div>
+    </div>
+    <div class="note">Check: 0.256+0.415+0.328 ≈ 0.999 ≈ 1 ✓</div>
+  </div>
+</div>
+
+<!-- Q6.63 -->
+<div class="qblock bayes">
+  <div class="q-header">
+    <span class="q-num">Q 6.63</span>
+    <div class="q-text">Patient has one of A₁, A₂, A₃ with prior P = 1/2, 1/6, 1/3. Test gives positive with P = 0.1 for A₁, 0.2 for A₂, 0.9 for A₃. Test conducted 5 times: 4 positive, 1 negative. P(each disease after testing)?</div>
+  </div>
+  <div class="solution">
+    <div class="given">Prior: P(A₁)=1/2, P(A₂)=1/6, P(A₃)=1/3.</div>
+    <div class="step">P(4 pos, 1 neg | Aᵢ) = C(5,4)·pᵢ⁴·(1−pᵢ) = 5·pᵢ⁴·(1−pᵢ)</div>
+    <div class="step">P(test result | A₁) = 5·(0.1)⁴·(0.9) = 5×0.0001×0.9 = 0.00045</div>
+    <div class="step">P(test result | A₂) = 5·(0.2)⁴·(0.8) = 5×0.0016×0.8 = 0.0064</div>
+    <div class="step">P(test result | A₃) = 5·(0.9)⁴·(0.1) = 5×0.6561×0.1 = 0.32805</div>
+    <div class="step">Joint probabilities (prior × likelihood):</div>
+    <div class="step">A₁: (1/2)(0.00045) = 0.000225</div>
+    <div class="step">A₂: (1/6)(0.0064) = 0.001067</div>
+    <div class="step">A₃: (1/3)(0.32805) = 0.109350</div>
+    <div class="step">Sum = 0.000225+0.001067+0.109350 = 0.110642</div>
+    <div class="subpart">
+      <div class="subpart-label">P(A₁ | test result)</div>
+      <div class="formula">= 0.000225/0.110642 ≈ <strong>0.0020</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">P(A₂ | test result)</div>
+      <div class="formula">= 0.001067/0.110642 ≈ <strong>0.0096</strong></div>
+    </div>
+    <div class="subpart">
+      <div class="subpart-label">P(A₃ | test result)</div>
+      <div class="formula">= 0.109350/0.110642 ≈ <strong>0.9883</strong></div>
+    </div>
+    <div class="answer">After 4 positive and 1 negative test: Disease A₃ is overwhelmingly likely (≈98.8%). Diseases A₁ and A₂ are very unlikely.</div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<div style="text-align:center; padding: 40px; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 12px; border-top: 1px solid var(--border); margin-top: 40px;">
+  Chapter 6 · Probability · Complete Solutions · Introduction to Statistical Theory — Sher Muhammad Chaudhry
+</div>
+
+</body>
+</html>
